@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Convertidor OCR que extrae texto directamente en el navegador sin subir imágenes."
+    />
+    <title>OCR Imagen a Texto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="hero">
+        <p class="badge">Imágenes y Multimedia</p>
+        <h1>OCR de imagen a texto</h1>
+        <p class="lead">
+          Extrae texto legible de tus fotos sin subir nada a la nube. El procesamiento ocurre directamente en tu navegador.
+        </p>
+      </div>
+
+      <section class="workspace layout">
+        <div class="panel input-panel">
+          <div class="section-header">
+            <h2>Sube tu imagen</h2>
+            <p class="hint-text">Arrastra o selecciona archivos JPG, PNG o WEBP.</p>
+          </div>
+
+          <div class="field-group">
+            <span class="section-label">Archivo</span>
+            <label class="file-input-wrapper" id="file-wrapper">
+              <input type="file" id="image-input" accept="image/*" />
+              <div class="input-content">
+                <span id="file-name">Sin archivo seleccionado</span>
+                <span id="file-size-text" class="file-size-text"></span>
+              </div>
+            </label>
+          </div>
+
+          <div id="preview-area" class="preview-area">
+            <div class="preview-placeholder">
+              <span class="placeholder-icon">📷</span>
+              <p>Tu imagen aparecerá aquí</p>
+            </div>
+          </div>
+
+          <div class="description-card">
+            <p class="description-label">Descripción visual</p>
+            <p id="description-text" class="description-text">
+              Genera una descripción automática de lo que aparece en la imagen.
+            </p>
+          </div>
+
+          <div class="field-group form-group">
+            <label class="label" for="language-select">Idioma OCR</label>
+            <select id="language-select" name="language" class="select-suave custom-select">
+              <option value="spa" selected>Español</option>
+              <option value="eng">Inglés</option>
+            </select>
+            <p class="helper-text">Escoge el idioma que usará Tesseract para el OCR.</p>
+          </div>
+
+          <div class="btn-group">
+            <button id="extract-btn" class="btn btn-primary" disabled>🔍 Extraer texto</button>
+            <button id="clear-btn" class="btn btn-secondary">🧹 Limpiar</button>
+          </div>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="section-header">
+            <h2>Texto extraído</h2>
+            <p class="hint-text">El motor OCR se ejecuta localmente y muestra el texto listo para copiar.</p>
+          </div>
+
+          <div class="status-line">
+            <span id="progress-label" class="status-label">Esperando imagen</span>
+            <span id="progress-value" class="status-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <div id="status-msg" class="status-msg" aria-live="polite"></div>
+
+          <textarea
+            id="result-text"
+            rows="10"
+            readonly
+            placeholder="El texto detectado aparecerá aquí"
+          ></textarea>
+
+          <div class="result-actions">
+            <button id="copy-btn" class="btn btn-primary" disabled>📋 Copiar texto</button>
+            <button id="download-btn" class="btn btn-secondary" disabled>⬇ Descargar TXT</button>
+          </div>
+
+          <div class="history-section">
+            <div class="section-header">
+              <h3>Historial rápido</h3>
+              <p class="hint-text">Haz clic para volver a cargar una extracción reciente.</p>
+            </div>
+            <div id="history-list" class="history-list">
+              <p class="hint-text">Aún no hay historial.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.13.0/dist/tf.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2/dist/mobilenet.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@2/dist/tesseract.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
